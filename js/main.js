@@ -32,7 +32,6 @@ document.querySelectorAll("[data-platform]").forEach(function(link){
 });
 var contact=document.getElementById("contact-whatsapp");
 contact.href="https://wa.me/"+WHATS;
-contact.textContent="WhatsApp +"+WHATS;
 document.getElementById("instagram-whatsapp").href=contact.href+"?text="+encodeURIComponent("Olá, Black Calixto! Vim pelo site e gostaria de mais informações.");
 var email=document.getElementById("contact-email");
 email.textContent=content.info.email;
