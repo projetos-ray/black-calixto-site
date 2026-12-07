@@ -2,6 +2,32 @@
 
 const editor=document.getElementById("admin-form");
 const showList=document.getElementById("show-editor");
+const tabList=editor.querySelector("[role=tablist]");
+const tabs=Array.from(tabList.querySelectorAll("[role=tab]"));
+
+function showTab(active){
+ tabs.forEach(function(tab){
+  const selected=tab===active;
+  tab.setAttribute("aria-selected",String(selected));
+  tab.tabIndex=selected ? 0 : -1;
+  document.getElementById(tab.getAttribute("aria-controls")).hidden=!selected;
+ });
+}
+
+tabList.addEventListener("click",function(event){
+ const tab=event.target.closest("[role=tab]");
+ if(tab) showTab(tab);
+});
+tabList.addEventListener("keydown",function(event){
+ const index=tabs.indexOf(event.target);
+ if(index<0) return;
+ const positions={ArrowLeft:(index-1+tabs.length)%tabs.length,ArrowRight:(index+1)%tabs.length,Home:0,End:tabs.length-1};
+ if(!(event.key in positions)) return;
+ event.preventDefault();
+ const tab=tabs[positions[event.key]];
+ showTab(tab);
+ tab.focus();
+});
 const template=document.getElementById("show-template");
 const status=document.getElementById("admin-status");
 const onlineApi=window.adminApiEndpoint;
@@ -55,9 +81,14 @@ function prepareContent(){
  urls.forEach(function(field){
   field.setCustomValidity(field.value && !/^https?:\/\//i.test(field.value) ? "Use um endereço que comece com https:// ou http://." : "");
  });
- const valid=editor.reportValidity();
+ const invalid=Array.from(editor.elements).find(field=>field.willValidate && !field.validity.valid);
+ if(invalid){
+  const panel=invalid.closest("[role=tabpanel]");
+  if(panel) showTab(document.getElementById(panel.getAttribute("aria-labelledby")));
+  invalid.reportValidity();
+ }
  showList.querySelectorAll("input:disabled").forEach(field=>{field.disabled=false});
- if(!valid) return null;
+ if(invalid) return null;
  const published={info:data.info,shows:data.shows.filter(show=>show.visibilidade==="publicado").map(({visibilidade,...show})=>show)};
  return {data,published,drafts,source:"window.siteContent = "+JSON.stringify(published,null,2)+";\n"};
 }
@@ -131,7 +162,8 @@ if(onlineApi){
    login.reset();
    login.hidden=true;
    editor.hidden=false;
-   editor.elements.abertura.focus();
+   showTab(tabs[0]);
+   tabs[0].focus();
   } catch(error) {
    lock(error.message);
   } finally {
