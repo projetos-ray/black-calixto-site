@@ -1,0 +1,119 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Black Calixto | Cantor e Compositor Pernambucano | Shows e Contratação</title>
+<meta name="description" content="Black Calixto, cantor, compositor e percussionista pernambucano com o coração em Goiânia. Agenda de shows e contratação.">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@400;500;700&family=Permanent+Marker&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E%F0%9F%A5%81%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<nav aria-label="Principal"><div class="wrap"><a class="brand" href="#inicio">Black Calixto</a><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button><div id="nav-links"><a href="#sobre">Sobre</a><a href="#agenda">Agenda</a><a href="#musica">Música</a><a href="#galeria">Galeria</a></div><a class="cta-s" href="#contratar">Contratar</a></div></nav>
+
+<header class="hero" id="inicio">
+ <div class="wrap">
+  <div>
+   <h1 class="name">Black<br>Calixto</h1>
+   <p class="lead" data-info="abertura">Cantor, compositor e percussionista. De Pernambuco para o Brasil, com o coração em Goiânia.</p>
+   <div class="btns">
+    <a class="btn primary" href="#contratar">Solicitar orçamento</a><a class="btn secondary" href="#agenda">Ver agenda</a>
+   </div>
+  </div>
+  <div class="portrait"><span class="sticker">Oxente, bora pro show!</span><img src="images/black-calixto-microfone.jpg" alt="Black Calixto sorrindo ao microfone, de óculos escuros e camiseta rosa, tocando percussão"></div>
+ </div>
+</header>
+
+<section class="sobre" id="sobre">
+ <div class="wrap">
+  <img loading="lazy" src="images/black-calixto-pandeiro-estudio.jpg" alt="Black Calixto tocando pandeiro em estúdio, de óculos e colar de miçangas vermelho, verde e preto">
+  <div>
+   <h2>De Pernambuco ao Cerrado</h2>
+   <p data-info="bio1">Black Calixto é Calixto Montenegro, cantor e compositor entre Pernambuco e Goiânia. Do forró ao pagode, ele canta a vida, a família e a cultura negra e nordestina, com o pandeiro na mão e o coração em casa.</p>
+   <p data-info="bio2">Painho da Ayla e esposo da Jéssica, ele transforma o dia a dia em música: os ensaios abertos, a sanfona, o São João, a saudade da vó e a alegria de ver a filha crescer. É um artista do povo, que leva o som do Cariri e do Brasil pra onde for.</p>
+  </div>
+ </div>
+</section>
+
+<section class="agenda" id="agenda">
+ <div class="wrap">
+  <h2>Agenda de shows</h2>
+  <p id="demo-agenda">Os shows marcados como demonstração têm datas e locais fictícios.</p>
+  <div id="shows"></div>
+  <details id="show-history" hidden><summary>Shows anteriores</summary><div id="past"></div></details>
+ </div>
+</section>
+
+<section id="musica">
+ <div class="wrap">
+  <h2>Música</h2>
+  <p>Explore as plataformas e fale com Black Calixto pelo WhatsApp.</p>
+  <div class="social">
+   <a class="btn secondary" data-platform="spotify" href="https://open.spotify.com/" target="_blank" rel="noopener">
+    <svg class="spotify-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="12" fill="currentColor"/><path d="M5 9c5-1.6 10.4-.7 14 1.5M6 12.5c4.3-1.2 8.7-.6 12 1.3M7.4 15.8c3.4-.8 6.8-.3 9.2 1.2" fill="none" stroke="var(--navy)" stroke-width="1.7" stroke-linecap="round"/></svg>
+    Spotify
+   </a>
+   <a class="btn secondary" data-platform="youtube" href="https://www.youtube.com/" target="_blank" rel="noopener">
+    <svg class="youtube-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect y="4" width="24" height="16" rx="4" fill="currentColor"/><path d="m10 8.5 6 3.5-6 3.5z" fill="white"/></svg>
+    YouTube
+   </a>
+   <a class="btn secondary" id="instagram-whatsapp" href="https://wa.me/556294626460?text=Ol%C3%A1%2C%20Black%20Calixto%21%20Vim%20pelo%20site%20e%20gostaria%20de%20mais%20informa%C3%A7%C3%B5es." target="_blank" rel="noopener">
+    <svg class="instagram-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+    Instagram · WhatsApp
+   </a>
+  </div>
+ </div>
+</section>
+
+<section class="book" id="contratar">
+ <div class="wrap">
+  <h2>Leve o Black Calixto para o seu evento</h2>
+  <p>Conte um pouco sobre seu evento. A disponibilidade da data é confirmada pelo WhatsApp.</p>
+  <form id="form">
+   <label>Nome<input name="nome" required autocomplete="name"></label>
+   <label>Tipo de evento<select name="tipo" required><option value="">Selecione</option><option>Casamento</option><option>Aniversário</option><option>Corporativo</option><option>Bar ou restaurante</option><option>Festival</option><option>Prefeitura</option><option>Outro</option></select></label>
+   <label>Data desejada (opcional)<input type="date" name="data"></label>
+   <label>Cidade<input name="cidade" required placeholder="Goiânia, GO" autocomplete="address-level2"></label>
+   <label class="full">Detalhes do evento (opcional)<textarea name="msg"></textarea></label>
+   <div class="full"><button class="btn primary" type="submit">Enviar pedido pelo WhatsApp</button></div>
+  </form>
+ </div>
+</section>
+
+<section class="galeria" id="galeria">
+ <div class="wrap">
+  <h2>Galeria</h2>
+  <div class="gallery-viewport" id="galeria-fotos">
+   <div class="gallery-track">
+    <div class="mosaic">
+   <button type="button"><img loading="lazy" src="images/black-calixto-microfone.jpg" alt="Black Calixto cantando e tocando em show ao ar livre"></button>
+   <button type="button"><img loading="lazy" src="images/black-calixto-palco.jpg" alt="Black Calixto sorrindo no palco, entre congas e carrilhão"></button>
+   <button type="button"><img loading="lazy" src="images/black-calixto-perfil.jpg" alt="Black Calixto de perfil, rindo e tocando percussão em show noturno"></button>
+   <button type="button"><img loading="lazy" src="images/forro-de-itaunas.jpg" style="object-position:50% 60%" alt="Black Calixto com amigos em frente ao mural do Festival Nacional Forró de Itaúnas"></button>
+   <button type="button"><img loading="lazy" src="images/black-calixto-oculos.jpg" style="object-position:50% 25%" alt="Black Calixto de óculos escuros tocando percussão em show de dia"></button>
+   <button type="button"><img loading="lazy" src="images/black-calixto-pandeiro-estudio.jpg" alt="Black Calixto no pandeiro em estúdio"></button>
+  </div>
+   </div>
+  </div>
+  <div class="gallery-controls" aria-label="Controles da galeria">
+   <button type="button" class="btn secondary" id="gallery-toggle" aria-controls="galeria-fotos">Pausar</button>
+  </div>
+ </div>
+</section>
+
+<footer>
+ <div class="wrap">
+  <h2>Black Calixto</h2>
+  <p>Contratação: <a id="contact-whatsapp" href="https://wa.me/556294626460">WhatsApp (62) 9462-6460</a> · <a id="contact-email" href="mailto:contato@blackcalixto.com.br">contato@blackcalixto.com.br</a></p>
+  <p>De Pernambuco ao Cerrado.</p>
+ </div>
+ <div class="beads" aria-hidden="true"></div>
+</footer>
+
+<dialog id="lb" aria-label="Foto ampliada"><button type="button" aria-label="Fechar foto" autofocus>×</button><img alt=""></dialog>
+
+<script src="conteudo.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
