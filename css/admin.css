@@ -1,0 +1,13 @@
+.admin { padding-block: 32px; }
+.admin-header, .admin-show-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+.admin h1 { font-size: clamp(2.7rem, 7vw, 5rem); }
+.admin h2 { font-size: clamp(2rem, 5vw, 3rem); margin-bottom: 16px; }
+.admin form { display: block; max-width: none; padding: 0; background: none; border: 0; }
+.admin section { padding: clamp(16px, 4vw, 30px); border: 1px solid var(--line); border-radius: 10px; margin-bottom: 20px; }
+.admin label { margin-bottom: 12px; }
+.admin-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 245px), 1fr)); gap: 4px 16px; }
+.show-editor { min-width: 0; border: 1px solid var(--line); border-radius: 8px; margin: 0 0 16px; padding: 12px; }
+.show-editor legend { padding-inline: 8px; }
+.admin-show-actions label { display: flex; align-items: center; margin: 0; }
+.admin input[type=checkbox] { width: 20px; min-height: 20px; accent-color: var(--sun); }
+.admin #admin-status { min-height: 1.6em; }
