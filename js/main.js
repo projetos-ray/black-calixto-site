@@ -27,14 +27,15 @@ document.querySelectorAll("[data-info]").forEach(function(element){
 });
 document.querySelectorAll("[data-platform]").forEach(function(link){
  var address=content.info[link.dataset.platform];
- link.hidden=!/^https?:\/\//i.test(address);
+ var generic=/^https?:\/\/(?:open\.spotify\.com|(?:www\.)?youtube\.com)\/?(?:[?#].*)?$/i.test(address);
+ link.hidden=!/^https?:\/\//i.test(address) || (link.hasAttribute("data-official-only") && generic);
  if(!link.hidden) link.href=address;
 });
 var contact=document.getElementById("contact-whatsapp");
 contact.href="https://wa.me/"+WHATS;
 document.getElementById("instagram-whatsapp").href=contact.href+"?text="+encodeURIComponent("Olá, Black Calixto! Vim pelo site e gostaria de mais informações.");
 var email=document.getElementById("contact-email");
-email.textContent=content.info.email;
+email.querySelector("span").textContent=content.info.email;
 email.href="mailto:"+content.info.email;
 
 var menu=document.querySelector(".menu-toggle");
